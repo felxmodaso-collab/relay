@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru" style="background: #061011;">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#061011" />
+    <meta name="description" content="Сайты с 3D и анимацией по прокрутке, рекламные ролики и рилсы, системы для работы компаний и боты. Telegram @Enssel." />
+    <link rel="icon" type="image/svg+xml" href="/relay/favicon.svg" />
+    <title>RELAY · сайты, ролики, 3D, системы, боты</title>
+    <!-- The first screen: the film's own beginning, before there is a film. The same dark mist, and the same spore, still far
+         off; how near it has come and how much of the first frame has dawned is how much of the page is here. It is drawn by
+         the browser out of the page itself: nothing is fetched for it, and what moves is only moved and made clearer, which
+         goes on while the page's own thread is busy with the code. (Its values: src/firstFrame.json, by tools/first_frame.cjs.) -->
+    <style>
+      :root { --first-frame-wide: url(data:image/webp;base64,UklGRqYCAABXRUJQVlA4WAoAAAAgAAAALwAAGgAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgguAAAANAGAJ0BKjAAGwA+MRaIQyIhIRK2ZCADBLOAW/PXtGlB7H3wojMnoRH4oZ9vqW0m2O+AIiTUi2l4usNv9q/kAAD+/W4f0Hs/2y4HVvyj1kf2/OxEO9/NtiX3gLTLxzTFVNUVCWVth7Ypj4P+Tk/Vg8bMmnvlxfvm/l3n5MizigMIz7lzpt46bkOWmbPXYlan3igXBgTNlEIG9z7+1RYmF1sDHcu1HFS9qGs3j4NUvFwJwORIHmBAAAA=); --first-frame-tall: url(data:image/webp;base64,UklGRsQCAABXRUJQVlA4WAoAAAAgAAAAFwAAMwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDgg1gAAAHAIAJ0BKhgANAA+MRaIQqIhIRYNVZggAwSzgE6coKuABc62CK9qtyE3u4kNaGrEv70jIdZ8pHb2G/GhoYUf2hveW1BDTrfp7K5iMAAA/v0fpCd+MQzV4g1I6vHDbuzicoSFOWdh8NSsxNpyQh0Ts9fI6N0049nXBkmQksVFhVD3VMmqQPTbvii5uU+QiOeHppVInMIRGSWrjXWBLDqzlPYP2+iOsoISGHcdjc4mtq8Ov/sAf0aE0kTBNj3XCpuxHZszLBqcUrBQi1haOka0a0ACGBfQAAA=); }
+      .loading-screen { position: fixed; z-index: 5; inset: 0; overflow: hidden; pointer-events: none; }
+      .loading-screen i { position: absolute; display: block; }
+      /* (the dark and the dawn over it are one sheet: it goes as one, or the dark shows for a moment on the way) */
+      .opening-sky { inset: 0; background: #061011; will-change: opacity; }
+      .opening-dawn { inset: -4vmax; background: var(--first-frame-wide) center / 100% 100%; filter: blur(1.6vmax); opacity: 0; transition: opacity 1.8s cubic-bezier(.3,.3,.4,1); will-change: opacity; }
+      @media (orientation: portrait) { .opening-dawn { background-image: var(--first-frame-tall); } }
+      .opening-air { inset: 0; opacity: 0; animation: opening-in 1.2s .15s ease-out forwards; }
+      .opening-air i { top: 0; bottom: 0; left: 0; will-change: transform; animation: opening-drift linear infinite; }
+      .opening-air i:nth-child(1) { right: -460px; --by: -460px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='380' fill='%239fb6c0'%3E%3Ccircle cx='250' cy='141' r='0.6' opacity='0.30'/%3E%3Ccircle cx='32' cy='7' r='0.8' opacity='0.36'/%3E%3Ccircle cx='109' cy='377' r='0.6' opacity='0.27'/%3E%3Ccircle cx='219' cy='242' r='0.8' opacity='0.20'/%3E%3Ccircle cx='398' cy='199' r='0.8' opacity='0.34'/%3E%3Ccircle cx='31' cy='287' r='0.8' opacity='0.30'/%3E%3Ccircle cx='16' cy='328' r='0.6' opacity='0.27'/%3E%3Ccircle cx='403' cy='271' r='0.8' opacity='0.38'/%3E%3Ccircle cx='367' cy='169' r='0.7' opacity='0.38'/%3E%3Ccircle cx='46' cy='53' r='0.9' opacity='0.21'/%3E%3Ccircle cx='201' cy='238' r='0.9' opacity='0.23'/%3E%3Ccircle cx='178' cy='134' r='0.7' opacity='0.30'/%3E%3Ccircle cx='415' cy='259' r='0.7' opacity='0.38'/%3E%3Ccircle cx='454' cy='254' r='0.8' opacity='0.20'/%3E%3Ccircle cx='442' cy='342' r='0.8' opacity='0.30'/%3E%3C/svg%3E"); animation-duration: 38s; }
+      .opening-air i:nth-child(2) { right: -640px; --by: -640px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='520' fill='%23a9bdc4'%3E%3Ccircle cx='614' cy='67' r='0.9' opacity='0.34'/%3E%3Ccircle cx='159' cy='518' r='0.9' opacity='0.21'/%3E%3Ccircle cx='294' cy='236' r='1.2' opacity='0.29'/%3E%3Ccircle cx='530' cy='48' r='0.9' opacity='0.22'/%3E%3Ccircle cx='172' cy='212' r='0.8' opacity='0.39'/%3E%3Ccircle cx='74' cy='135' r='1.0' opacity='0.42'/%3E%3Ccircle cx='396' cy='197' r='0.8' opacity='0.33'/%3E%3Ccircle cx='442' cy='259' r='1.0' opacity='0.33'/%3E%3Ccircle cx='372' cy='76' r='1.3' opacity='0.18'/%3E%3Ccircle cx='313' cy='102' r='1.4' opacity='0.41'/%3E%3Ccircle cx='466' cy='456' r='1.1' opacity='0.23'/%3E%3C/svg%3E"); animation-duration: 29s; }
+      .opening-air i:nth-child(3) { right: -980px; --by: -980px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='980' height='760' fill='%23b7c6c9'%3E%3Ccircle cx='675' cy='482' r='1.8' opacity='0.14'/%3E%3Ccircle cx='775' cy='612' r='1.8' opacity='0.14'/%3E%3Ccircle cx='233' cy='6' r='2.1' opacity='0.12'/%3E%3Ccircle cx='71' cy='601' r='2.2' opacity='0.11'/%3E%3Ccircle cx='44' cy='755' r='1.8' opacity='0.17'/%3E%3Ccircle cx='603' cy='29' r='2.5' opacity='0.12'/%3E%3Ccircle cx='116' cy='721' r='2.1' opacity='0.12'/%3E%3C/svg%3E"); animation-duration: 24s; }
+      .opening-x, .opening-y, .opening-size { left: 0; top: 0; will-change: transform; transition: transform 1.8s cubic-bezier(.3,.3,.4,1); }
+      .opening-x { transform: translate3d(5vw,0,0); }
+      .opening-y { transform: translate3d(0,12vh,0); transition-timing-function: cubic-bezier(.42,.2,.5,1); }
+      .opening-size { transform: scale(.34); }
+      .opening-sway { animation: opening-sway 5.2s ease-in-out infinite alternate; }
+      .opening-glow { --r: clamp(70px, 9vmin, 120px); left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; animation: opening-breath 3.4s ease-in-out infinite alternate;
+        background: radial-gradient(closest-side, rgba(255,222,170,.95) 0, rgba(255,214,158,.92) 3.4%, rgba(250,205,146,.66) 7%, rgba(244,194,134,.42) 13%, rgba(236,184,124,.22) 24%, rgba(226,176,120,.10) 42%, rgba(220,172,118,.035) 66%, transparent); }
+      .opening-said { position: absolute; left: 24px; right: 24px; bottom: max(8vh, 40px); margin: 0; text-align: center; font: 400 1.125rem/1.5 'Forum', Georgia, serif; color: #9fb0b2; opacity: 0; visibility: hidden; transition: opacity 1.2s ease, visibility 1.2s; }
+      .opening-said.is-said { opacity: 1; visibility: visible; }
+      .opening-said a { color: #e3e6d4; margin-left: 1.2em; text-underline-offset: .3em; text-decoration-thickness: 1px; pointer-events: auto; display: inline-flex; align-items: center; min-height: 44px; }
+      @keyframes opening-in { to { opacity: 1; } }
+      @keyframes opening-drift { from { transform: translate3d(var(--by),0,0); } to { transform: none; } }
+      @keyframes opening-sway { from { transform: translate3d(-5px,4px,0); } 40% { transform: translate3d(3px,-3px,0); } to { transform: translate3d(6px,5px,0); } }
+      @keyframes opening-breath { from { transform: scale(.90); opacity: .84; } 35% { transform: scale(1.0); opacity: 1; } 62% { transform: scale(.95); opacity: .90; } to { transform: scale(1.06); opacity: 1; } }
+      /* the film is there: the first frame comes into focus, the dust is gone in a second, the spore is led by the film's own */
+      .is-ready .opening-sky { opacity: 0; transition: opacity .7s ease; }
+      .is-ready .opening-air { opacity: 0; animation: none; transition: opacity 1s ease; }
+      .is-ready :is(.opening-x, .opening-y, .opening-size) { transition: none; }
+      .is-ready .opening-said { opacity: 0; }
+      .loading-screen.is-over { display: none; }
+      /* it did not come: the spore is a grey mote again */
+      .has-failed .opening-glow { animation: none; filter: grayscale(1); opacity: .35; transition: opacity 1.5s; }
+      @media (prefers-reduced-motion: reduce) { .opening-air i, .opening-sway, .opening-glow { animation: none; } }
+    </style>
+    <script type="module" crossorigin src="/relay/assets/index-DpK6pIKs.js"></script>
+    <link rel="stylesheet" crossorigin href="/relay/assets/index-DDPofi1r.css">
+  </head>
+  <body>
+    <div class="loading-screen" id="opening" role="status" aria-label="RELAY">
+      <i class="opening-sky"><i class="opening-dawn"></i></i>
+      <i class="opening-air"><i></i><i></i><i></i></i>
+      <i class="opening-x"><i class="opening-y"><i class="opening-size"><i class="opening-spore"><i class="opening-sway"><i class="opening-glow"></i></i></i></i></i></i>
+      <p class="opening-said"></p>
+    </div>
+    <script>
+      /* How much of the page is here: the files it begins with, by their weight, as they come; then what is made of them
+         (`step`, told by src/opening.ts). Nothing here goes by a clock but the word said to one who has waited long. */
+      (function () {
+        var page = document.getElementById('opening'), part = function (n) { return page.querySelector('.opening-' + n) }
+        var X = part('x'), Y = part('y'), Z = part('size'), dawn = part('dawn'), said = part('said')
+        var DATA = {"wide":[0.333,0.224],"tall":[0.307,0.252],"files":[["/relay/models/wood/leaf.glb",342216],["/relay/models/wood/solid.glb",1104388],["/relay/models/forest/trunk.glb",293568],["/relay/models/forest/tree.glb",443432],["/relay/models/forest/plant.glb",338496],["/relay/models/forest/fern.glb",433124],["/relay/models/forest/mushroom.glb",271224],["/relay/models/forest/flower_violet.glb",399552],["/relay/models/forest/flower_green.glb",263788],["/relay/models/forest/flower_small.glb",256344],["/relay/models/forest/light_spike.glb",371196],["/relay/draco/draco_wasm_wrapper.js",58572],["/relay/draco/draco_decoder.wasm",192420],["/relay/textures/wood/leaf-color.webp",395216,"/relay/textures/wood/half-leaf-color.webp",168010],["/relay/textures/wood/leaf-normal.webp",396730,"/relay/textures/wood/half-leaf-normal.webp",172852],["/relay/textures/wood/leaf-rough.webp",30960,"/relay/textures/wood/half-leaf-rough.webp",16162],["/relay/textures/wood/solid-color.webp",407932,"/relay/textures/wood/half-solid-color.webp",287664],["/relay/textures/wood/solid-normal.webp",720214,"/relay/textures/wood/half-solid-normal.webp",241702],["/relay/textures/wood/solid-ao.webp",160426,"/relay/textures/wood/half-solid-ao.webp",74974],["/relay/textures/wood/bark-color.webp",436806,"/relay/textures/wood/half-bark-color.webp",277694],["/relay/textures/wood/bark-normal.webp",735546,"/relay/textures/wood/half-bark-normal.webp",241048],["/relay/textures/wood/bark-ao.webp",125446,"/relay/textures/wood/half-bark-ao.webp",53650],["/relay/textures/wood/ground-moss-color.webp",445238,"/relay/textures/wood/half-ground-moss-color.webp",194718],["/relay/textures/wood/ground-moss-normal.webp",207562,"/relay/textures/wood/half-ground-moss-normal.webp",59996],["/relay/textures/wood/ground-needles-color.webp",253580,"/relay/textures/wood/half-ground-needles-color.webp",99346],["/relay/textures/wood/ground-needles-normal.webp",199812,"/relay/textures/wood/half-ground-needles-normal.webp",56614],["/relay/textures/wood/ground-soil-color.webp",109766,"/relay/textures/wood/half-ground-soil-color.webp",45040],["/relay/textures/wood/ground-soil-normal.webp",187836,"/relay/textures/wood/half-ground-soil-normal.webp",75174],["/relay/textures/wood/ground-height.webp",101546,"/relay/textures/wood/half-ground-height.webp",41564],["/relay/assets/index-DpK6pIKs.js",465498]]}, small = Math.min(innerWidth, innerHeight) < 640, tall = innerHeight > innerWidth
+        var size = {}, all = 0, got = 0, made = 0, state = 'coming', end = tall ? DATA.tall : DATA.wide, last = null
+        DATA.files.forEach(function (f) { var path = small && f[2] ? f[2] : f[0]; size[path] = small && f[3] ? f[3] : f[1]; all += size[path] })
+        /* opened anew in the middle of the film: the wood is not what will be seen */
+        var nav = performance.getEntriesByType('navigation')[0], away = false
+        try { away = !!nav && (nav.type === 'reload' || nav.type === 'back_forward') && Number(sessionStorage.getItem('relay.place')) > .04 } catch (e) {}
+        function put(x, y, k) {
+          last = [x, y, k]
+          X.style.transform = 'translate3d(' + (x * innerWidth).toFixed(1) + 'px,0,0)'; Y.style.transform = 'translate3d(0,' + (y * innerHeight).toFixed(1) + 'px,0)'; Z.style.transform = 'scale(' + k.toFixed(3) + ')'
+        }
+        function show() {
+          if (state !== 'coming') return
+          var s = Math.min(1, .55 * (all ? got / all : 1) + .45 * made)
+          put(.05 + (end[0] - .05) * s, .12 + (end[1] - .12) * s + .11 * Math.sin(Math.PI * s), .34 + .66 * s)
+          if (!away) dawn.style.opacity = (s * s * (3 - 2 * s)).toFixed(3)
+        }
+        function came(list) { list.forEach(function (e) { var path = new URL(e.name, location.href).pathname; if (size[path]) { got += size[path]; size[path] = 0 } }); show() }
+        try { new PerformanceObserver(function (l) { came(l.getEntries()) }).observe({ type: 'resource', buffered: true }) } catch (e) {}
+        addEventListener('resize', show); requestAnimationFrame(show)
+        var slow = setTimeout(function () { if (state === 'coming') { said.textContent = 'Связь медленная. Загружаем.'; said.classList.add('is-said') } }, 12000)
+        window.__opening = {
+          away: away,
+          step: function (weight) { made = Math.min(1, made + weight); show() },
+          /* the film is drawn under this: where the painted spore is now, for the film's to take it from there */
+          ready: function () {
+            if (state !== 'coming') return null
+            state = 'over'; clearTimeout(slow)
+            var r = Z.getBoundingClientRect(), k = new DOMMatrix(getComputedStyle(Z).transform).a, from = [r.left / innerWidth, r.top / innerHeight, k]
+            page.classList.add('is-ready'); page.setAttribute('aria-hidden', 'true'); put(from[0], from[1], k)
+            /* (its own swaying comes to rest by then, or the two of them are seen side by side) */
+            var W = part('sway'), at = getComputedStyle(W).transform
+            W.style.animation = 'none'; W.style.transform = at; W.getBoundingClientRect(); W.style.transition = 'transform .8s ease'; W.style.transform = 'none'
+            return from
+          },
+          lead: function (x, y, k, light) { put(x, y, k); X.style.opacity = light.toFixed(3) },
+          over: function () { page.classList.add('is-over') },
+          failed: function (why) {
+            if (state === 'failed') return
+            state = 'failed'; clearTimeout(slow); page.classList.remove('is-ready', 'is-over'); page.classList.add('has-failed')
+            said.innerHTML = (why === 'webgl' ? 'В этом браузере выключена 3D-графика (WebGL).' : 'Не загрузилось. <a href="">Обновить</a>') + '<a href="https://t.me/Enssel" target="_blank" rel="noopener">Написать в Telegram</a>'; said.classList.add('is-said')
+          }
+        }
+      })()
+    </script>
+    <div id="root"></div>
+  </body>
+</html>

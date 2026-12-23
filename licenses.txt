@@ -1,0 +1,18 @@
+RELAY — сторонние исходники
+
+Модель лошади сделана на основе «Akhal-Teke Stallion» (Animal Animator, Sketchfab), лицензия CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Изменено: сетка (закрыт рот, убраны зубы, картинки и карточный хвост), своё движение на весь бег, свои грива и хвост прядями, свой материал.
+Рельеф горы сделан на основе «Hero Mountain» (solararchitect, Sketchfab), лицензия CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Изменено: свой рельеф, лес и освещение.
+Рельеф дальних пиков сделан на основе открытых данных высот Terrain Tiles (Mapzen, AWS Open Data; https://registry.opendata.aws/terrain-tiles/; SRTM — предоставлено U.S. Geological Survey). Изменено: своя обработка рельефа, лес и освещение.
+Ролики в рамках корней — отрывки рекламных фильмов и сайтов; права принадлежат их авторам и заказчикам: Breguet (le truc), Ferrari, Nike (Mondlicht), Netflix (BUCK), Dior, Louis Vuitton и Cartier (Immersive Garden), Tendril, Hublot и Daniel Arsham (Tendril). Фильм над поляной — отрывки из «Dreams» Porsche и Wallpaper* (Lusion) и рекламного фильма Guerlain; права принадлежат их авторам и заказчикам. Оттиски на плакате сделаны по кадрам сайтов и роликов Cartier и Dior (Immersive Garden), Breguet (le truc), Guerlain, Volkswagen (Merci-Michel), Nike (Mondlicht), La Mer (Resn); права принадлежат их авторам и заказчикам.
+Деревья и скала — сканы Poly Haven, CC0.
+Стволы, корни, пень, камни, ветки и растения первой сцены — модели и съёмки Poly Haven, CC0, https://polyhaven.com/license
+Мох и почва первой сцены — съёмки ambientCG (Moss001, Ground024), CC0, https://docs.ambientcg.com/license/
+Шаг пешехода — запись движения CMU Graphics Lab Motion Capture Database.
+Шрифты — SIL Open Font License 1.1, https://openfontlicense.org. Изменено: оставлены кириллица и латиница, у Martian Mono — одно начертание; из Comforter Brush взяты контуры одного слова.
+Poiret One — Copyright 2011 The Poiret One Project Authors, https://github.com/alexeiva/poiretone
+Forum — Copyright 2011 Denis Masharov
+Alumni Sans Pinstripe — Copyright 2014 The Alumni Sans Pinstripe Project Authors, https://github.com/googlefonts/alumni-sans-pinstripe
+Comforter Brush — Copyright 2015 The Comforter Brush Project Authors, https://github.com/googlefonts/comforter-brush
+Martian Mono — Copyright 2020 The Martian Mono Project Authors, https://github.com/evilmartians/mono
+Sofia Sans Extra Condensed — Copyright 2019 The Sofia Sans Project Authors, https://github.com/lettersoup/Sofia-Sans (по буквам расставлены частицы, самого шрифта на сайте нет)
+Бег лошади снят с фотографий Эдварда Мейбриджа «Animal Locomotion», таблица 626 (1887), общественное достояние.

@@ -1,0 +1,161 @@
+{
+ "pink": {
+  "scan": "island_tree_01",
+  "height_m": 4.658,
+  "crown": [
+   0.0584,
+   0.5668,
+   -0.0609
+  ],
+  "radii": [
+   0.2996,
+   0.2546,
+   0.3496
+  ],
+  "trunk_tris": 34787,
+  "kinds": [
+   {
+    "mesh": "branches_a_LOD1",
+    "count": 23,
+    "tris": 171
+   },
+   {
+    "mesh": "branches_b_LOD1",
+    "count": 7,
+    "tris": 135
+   },
+   {
+    "mesh": "branches_c_LOD1",
+    "count": 17,
+    "tris": 264
+   },
+   {
+    "mesh": "branches_d_LOD1",
+    "count": 19,
+    "tris": 254
+   },
+   {
+    "mesh": "leaves_a_LOD1",
+    "count": 220,
+    "tris": 380
+   },
+   {
+    "mesh": "leaves_b_LOD1",
+    "count": 382,
+    "tris": 459
+   },
+   {
+    "mesh": "leaves_c_LOD1",
+    "count": 253,
+    "tris": 891
+   }
+  ],
+  "tris": 533340
+ },
+ "white": {
+  "scan": "island_tree_02",
+  "height_m": 3.313,
+  "crown": [
+   0.0198,
+   0.6679,
+   0.3535
+  ],
+  "radii": [
+   0.3793,
+   0.1577,
+   0.4208
+  ],
+  "trunk_tris": 27298,
+  "kinds": [
+   {
+    "mesh": "branches_a_LOD1",
+    "count": 9,
+    "tris": 171
+   },
+   {
+    "mesh": "branches_b_LOD1",
+    "count": 5,
+    "tris": 135
+   },
+   {
+    "mesh": "branches_c_LOD1",
+    "count": 9,
+    "tris": 264
+   },
+   {
+    "mesh": "branches_d_LOD1",
+    "count": 9,
+    "tris": 254
+   },
+   {
+    "mesh": "leaves_a_LOD1",
+    "count": 140,
+    "tris": 380
+   },
+   {
+    "mesh": "leaves_b_LOD1",
+    "count": 214,
+    "tris": 459
+   },
+   {
+    "mesh": "leaves_c_LOD1",
+    "count": 145,
+    "tris": 891
+   }
+  ],
+  "tris": 314795
+ },
+ "red": {
+  "scan": "island_tree_03",
+  "height_m": 2.495,
+  "crown": [
+   0.3136,
+   0.4774,
+   0.0538
+  ],
+  "radii": [
+   0.3447,
+   0.2081,
+   0.4634
+  ],
+  "trunk_tris": 21394,
+  "kinds": [
+   {
+    "mesh": "leaves_a_LOD1",
+    "count": 403,
+    "tris": 380
+   },
+   {
+    "mesh": "leaves_b_LOD1",
+    "count": 294,
+    "tris": 459
+   },
+   {
+    "mesh": "leaves_c_LOD1",
+    "count": 239,
+    "tris": 891
+   },
+   {
+    "mesh": "branches_a_LOD1",
+    "count": 20,
+    "tris": 284
+   },
+   {
+    "mesh": "branches_b_LOD1",
+    "count": 19,
+    "tris": 225
+   },
+   {
+    "mesh": "branches_c_LOD1",
+    "count": 17,
+    "tris": 440
+   },
+   {
+    "mesh": "branches_d_LOD1",
+    "count": 13,
+    "tris": 425
+   }
+  ],
+  "tris": 545389
+ }
+}
